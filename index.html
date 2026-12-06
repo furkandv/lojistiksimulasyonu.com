@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lojistik Simülasyonu · Tır filonu kur, Türkiye'yi yönet</title>
+<meta name="description" content="Lojistik Simülasyonu: tek araçla başla, Türkiye'nin 81 ilinde nakliye ağını kur, filonu büyüt, firmalar satın al ve liderlik tablosunda zirveye çık.">
+<meta name="theme-color" content="#0B1620">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://lojistiksimulasyonu.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lojistik Simülasyonu">
+<meta property="og:description" content="Tır filonu kur, Türkiye'yi yönet! Ücretsiz lojistik tycoon oyunu.">
+<meta property="og:image" content="https://lojistiksimulasyonu.com/img/og.jpg">
+<meta property="og:url" content="https://lojistiksimulasyonu.com/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-itunes-app" content="app-id=6840407854">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0B1620; --bg2:#0E1A24; --card:#13222E; --line:#1F3342;
+  --gold:#F2B84B; --gold2:#FFD27A; --green:#3DDC84; --text:#E8EEF3; --muted:#8FA3B3;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%;height:auto}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.hazard{height:10px;background:repeating-linear-gradient(-45deg,var(--gold) 0 14px,#11181F 14px 28px)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(11,22,32,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.2px}
+.brand img{width:38px;height:38px;border-radius:10px;box-shadow:0 0 0 2px var(--gold)}
+.brand span b{color:var(--gold)}
+.nav-cta{font-weight:700;font-size:14px;padding:9px 16px;border-radius:10px;background:var(--gold);color:#1A1205;transition:transform .15s}
+.nav-cta:hover{transform:translateY(-1px)}
+
+/* hero */
+.hero{position:relative;padding:56px 0 72px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(900px 500px at 75% 10%,rgba(242,184,75,.14),transparent 60%),
+  radial-gradient(700px 500px at 10% 90%,rgba(61,220,132,.08),transparent 60%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1fr 1.15fr;gap:48px;align-items:center}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#0B1620;background:var(--green);padding:5px 12px;border-radius:999px}
+h1{font-size:clamp(38px,5.4vw,66px);line-height:1.02;font-weight:900;letter-spacing:-1.5px;margin:18px 0 16px;text-transform:uppercase}
+h1 em{font-style:normal;color:var(--gold)}
+.lead{font-size:clamp(16px,1.6vw,19px);color:var(--muted);max-width:520px}
+.stores{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.store{display:flex;align-items:center;gap:12px;padding:11px 20px 11px 16px;border-radius:14px;min-width:200px;transition:transform .15s,box-shadow .15s}
+.store svg{width:28px;height:28px;flex:none}
+.store small{display:block;font-size:11px;font-weight:600;opacity:.8;line-height:1.1}
+.store strong{display:block;font-size:19px;font-weight:800;line-height:1.15}
+.store.apple{background:var(--gold);color:#1A1205;box-shadow:0 10px 30px -10px rgba(242,184,75,.6)}
+.store.apple:hover{transform:translateY(-2px);box-shadow:0 16px 36px -10px rgba(242,184,75,.75)}
+.store.play{background:var(--card);border:1px solid var(--line);color:var(--muted);cursor:default;position:relative}
+.store.play .soon{position:absolute;top:-9px;right:12px;font-size:10px;font-weight:800;letter-spacing:1px;background:#22384A;color:var(--gold2);padding:2px 8px;border-radius:999px;text-transform:uppercase}
+.free{margin-top:16px;font-size:13px;color:var(--muted)}
+.free b{color:var(--text)}
+.hero-art{position:relative}
+.hero-art .frame{position:relative;border-radius:22px;overflow:hidden;border:3px solid var(--gold);box-shadow:0 30px 80px -20px rgba(0,0,0,.8),0 0 0 8px rgba(242,184,75,.08)}
+.hero-art .frame img{width:100%;aspect-ratio:2918/1646;object-fit:cover}
+.chip{position:absolute;font-weight:900;font-size:clamp(14px,1.6vw,20px);color:#fff;background:linear-gradient(180deg,#43E08B,#25B866);padding:8px 16px;border-radius:14px;border:2px solid #fff;box-shadow:0 10px 24px -6px rgba(0,0,0,.6);white-space:nowrap;animation:bob 3.2s ease-in-out infinite}
+.chip.c1{left:-22px;bottom:18%}
+.chip.c2{right:-14px;top:-16px;animation-delay:-1.4s}
+@keyframes bob{50%{transform:translateY(-8px)}}
+
+/* stats */
+.stats{background:var(--bg2);border-block:1px solid var(--line)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:26px 10px;text-align:center;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat b{display:block;font-size:clamp(26px,3vw,36px);font-weight:900;color:var(--gold);line-height:1.1}
+.stat span{font-size:13px;color:var(--muted);font-weight:600}
+
+/* features */
+section{padding:84px 0}
+.head{text-align:center;margin-bottom:44px}
+.head .tag{background:transparent;color:var(--gold);border:1px solid rgba(242,184,75,.4)}
+h2{font-size:clamp(28px,3.6vw,44px);font-weight:900;letter-spacing:-1px;margin-top:14px;text-transform:uppercase}
+h2 em{font-style:normal;color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.feat{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:18px;padding:26px;position:relative;overflow:hidden;transition:border-color .2s,transform .2s}
+.feat:hover{border-color:rgba(242,184,75,.5);transform:translateY(-3px)}
+.feat::after{content:"";position:absolute;left:0;top:0;height:4px;width:100%;background:repeating-linear-gradient(-45deg,var(--gold) 0 8px,transparent 8px 16px);opacity:.55}
+.ico{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:rgba(242,184,75,.12);color:var(--gold);margin-bottom:16px}
+.ico svg{width:24px;height:24px}
+.feat h3{font-size:18px;font-weight:800;margin-bottom:6px}
+.feat p{font-size:14.5px;color:var(--muted)}
+
+/* gallery */
+.gallery{background:var(--bg2);border-block:1px solid var(--line)}
+.track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 20px 22px;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
+.track::-webkit-scrollbar{height:6px}
+.track::-webkit-scrollbar-thumb{background:var(--gold);border-radius:3px}
+.shot{flex:0 0 min(760px,86vw);scroll-snap-align:center;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;box-shadow:0 20px 40px -20px rgba(0,0,0,.8)}
+.shot img{width:100%;aspect-ratio:2868/1320;object-fit:cover}
+.track .pad{flex:0 0 max(0px,calc((100vw - 1180px)/2 - 18px))}
+.arrows{display:flex;justify-content:center;gap:10px;margin-top:6px}
+.arrows button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:20px;cursor:pointer;transition:border-color .2s}
+.arrows button:hover{border-color:var(--gold);color:var(--gold)}
+
+/* cta */
+.cta{position:relative;text-align:center;overflow:hidden}
+.cta .box{position:relative;background:linear-gradient(135deg,#16283A,#0E1A24);border:2px solid var(--gold);border-radius:26px;padding:56px 24px;overflow:hidden}
+.cta .box::before{content:"";position:absolute;inset:auto -20% -60% -20%;height:120%;background:radial-gradient(closest-side,rgba(242,184,75,.18),transparent);pointer-events:none}
+.cta img.logo{width:96px;height:96px;border-radius:24px;margin:0 auto 18px;box-shadow:0 0 0 3px var(--gold),0 20px 40px -10px rgba(0,0,0,.7)}
+.cta p{color:var(--muted);max-width:520px;margin:10px auto 0}
+.cta .stores{justify-content:center}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+footer .links{display:flex;gap:22px;flex-wrap:wrap}
+footer a:hover{color:var(--gold)}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:900px){
+  .hero{padding:36px 0 56px}
+  .hero .wrap{grid-template-columns:1fr;gap:36px}
+  .hero-text{text-align:center}
+  .lead{margin-inline:auto}
+  .stores{justify-content:center}
+  .grid{grid-template-columns:1fr 1fr}
+  .stats .wrap{grid-template-columns:1fr 1fr}
+  .stat:nth-child(2){border-right:0}
+  .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .chip.c1{left:-6px}.chip.c2{right:-4px}
+}
+@media (max-width:560px){
+  .grid{grid-template-columns:1fr}
+  section{padding:64px 0}
+  .store{min-width:0;flex:1 1 100%}
+  .nav-cta{display:none}
+}
+@media (prefers-reduced-motion:reduce){.chip{animation:none}.reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/img/ikon.webp" alt="" width="38" height="38"><span>Lojistik <b>Simülasyonu</b></span></a>
+    <a class="nav-cta" href="https://apps.apple.com/tr/app/id6840407854" target="_blank" rel="noopener">Ücretsiz İndir</a>
+  </div>
+</nav>
+<div class="hazard"></div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-text">
+      <span class="tag">Tır &amp; Kargo Tycoon</span>
+      <h1>Tır filonu kur, <em>Türkiye'yi</em> yönet!</h1>
+      <p class="lead">Tek araçla başla; 81 ilde nakliye ağını kur, yük ilanlarını kap, filonu ve ekibini büyüt. Türkiye'nin en büyük lojistik holdingi sen ol.</p>
+      <div class="stores">
+        <a class="store apple" href="https://apps.apple.com/tr/app/id6840407854" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.77-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-2.99-.79-1.54.02-2.96.9-3.75 2.27-1.6 2.78-.41 6.89 1.15 9.14.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.39-.92-2.4-3.66zM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.01.61-2.66 1.37-.58.68-1.1 1.76-.96 2.8 1.01.08 2.05-.52 2.68-1.28z"/></svg>
+          <span><small>Hemen indir</small><strong>App Store</strong></span>
+        </a>
+        <span class="store play" aria-disabled="true">
+          <span class="soon">Yakında</span>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.2 2.4c-.25.26-.4.67-.4 1.2v16.8c0 .53.15.94.4 1.2l.07.06L13.7 12.2v-.22L4.27 2.34l-.07.06zM16.84 15.35 13.7 12.2v-.22l3.14-3.15.07.04 3.72 2.12c1.06.6 1.06 1.59 0 2.2l-3.72 2.11-.07.05zM16.91 15.3 13.7 12.1 4.2 21.6c.35.37.93.42 1.58.05l11.13-6.35M16.91 8.9 5.78 2.55c-.65-.37-1.23-.32-1.58.05l9.5 9.5 3.21-3.2z"/></svg>
+          <span><small>Çok yakında</small><strong>Google Play</strong></span>
+        </span>
+      </div>
+      <p class="free"><b>Ücretsiz</b> · Türkçe · iPhone</p>
+    </div>
+    <div class="hero-art">
+      <div class="frame"><img src="/img/hero.webp" alt="Lojistik Simülasyonu: tırlar, İstanbul ve oyunun karakteri" width="1920" height="1083" fetchpriority="high"></div>
+      <span class="chip c1">+431,3 M ₺</span>
+      <span class="chip c2">+21,1 Tr ₺/gün</span>
+    </div>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="wrap">
+    <div class="stat"><b>81</b><span>İl ve ilçeleri</span></div>
+    <div class="stat"><b>12</b><span>Araç sınıfı</span></div>
+    <div class="stat"><b>100+</b><span>Yük ilanı</span></div>
+    <div class="stat"><b>6</b><span>Firma sektörü</span></div>
+  </div>
+</div>
+
+<section id="ozellikler">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="tag">Patron sensin</span>
+      <h2>Lojistik imparatorluğunu <em>kur</em></h2>
+    </div>
+    <div class="grid">
+      <div class="feat reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg></div>
+        <h3>Gerçek Türkiye haritası</h3>
+        <p>İl il kilit aç, ilçe ilçe şube ve tesis kur. Her bölgenin kendi yükü ve sanayi çarpanı var.</p>
+      </div>
+      <div class="feat reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6h13v10H1zM14 10h4l3 3v3h-7"/><circle cx="5.5" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/></svg></div>
+        <h3>Dev filo</h3>
+        <p>Mini kargodan kırkayak kamyona, tankerden lowbed tıra. Doğru yüke doğru aracı gönder.</p>
+      </div>
+      <div class="feat reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></div>
+        <h3>Yük borsası</h3>
+        <p>Fındıktan mermer bloğa yüzlerce ilan. Rotanı seç, yükü bağla, kârı kasaya koy.</p>
+      </div>
+      <div class="feat reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c1.9.8 3.1 2.6 3.5 5.2"/></svg></div>
+        <h3>Ekibini kur</h3>
+        <p>Operasyon, filo yönetimi, bakım ve muhasebe uzmanları işi senin yerine yürütsün.</p>
+      </div>
+      <div class="feat reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/></svg></div>
+        <h3>Firma satın al</h3>
+        <p>Gıda, moda, akaryakıt ve daha fazlası. Sen oyunda değilken de şirketin kazanmaya devam eder.</p>
+      </div>
+      <div class="feat reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></div>
+        <h3>Liderlik tablosu</h3>
+        <p>Şirket değerinle sıralamada yüksel, rakiplerini geç ve aylık ödülleri topla.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="gallery" id="ekranlar">
+  <div class="wrap head reveal">
+    <span class="tag">Oyundan kareler</span>
+    <h2>Yola <em>çık</em></h2>
+  </div>
+  <div class="track" id="track">
+    <div class="pad"></div>
+    <div class="shot"><img src="/img/ss1.webp" alt="Kendi lojistik şirketini kur" loading="lazy" width="1400" height="644"></div>
+    <div class="shot"><img src="/img/ss2.webp" alt="Türkiye'nin 81 ilinde büyü" loading="lazy" width="1400" height="644"></div>
+    <div class="shot"><img src="/img/ss3.webp" alt="Dev filonu kur" loading="lazy" width="1400" height="644"></div>
+    <div class="shot"><img src="/img/ss4.webp" alt="Yüzlerce yük ilanı" loading="lazy" width="1400" height="644"></div>
+    <div class="shot"><img src="/img/ss5.webp" alt="Firma satın al" loading="lazy" width="1400" height="644"></div>
+    <div class="shot"><img src="/img/ss6.webp" alt="Filo, ekip, sigorta" loading="lazy" width="1400" height="644"></div>
+    <div class="shot"><img src="/img/ss7.webp" alt="Görevler ve günlük ödüller" loading="lazy" width="1400" height="644"></div>
+    <div class="shot"><img src="/img/ss8.webp" alt="Liderlik tablosu" loading="lazy" width="1400" height="644"></div>
+    <div class="pad"></div>
+  </div>
+  <div class="arrows">
+    <button type="button" aria-label="Önceki" data-dir="-1">‹</button>
+    <button type="button" aria-label="Sonraki" data-dir="1">›</button>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <div class="box reveal">
+      <img class="logo" src="/img/ikon.webp" alt="Lojistik Simülasyonu" width="96" height="96">
+      <h2>Kontak <em>sende</em></h2>
+      <p>Lojistik Simülasyonu'nu ücretsiz indir, ilk seferine bugün çık.</p>
+      <div class="stores">
+        <a class="store apple" href="https://apps.apple.com/tr/app/id6840407854" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.880-3.4 1.96-3.46-1.07-1.56-2.73-1.77-3.32-1.8-1.41-.14-2.76.83-3.470.83-.72 0-1.82-.81-2.99-.79-1.54.02-2.96.9-3.75 2.27-1.6 2.78-.41 6.89 1.15 9.14.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.39-.92-2.4-3.66zM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.01.61-2.66 1.37-.58.68-1.1 1.76-.96 2.8 1.010.08 2.05-.52 2.68-1.28z"/></svg>
+          <span><small>Hemen indir</small><strong>App Store</strong></span>
+        </a>
+        <span class="store play" aria-disabled="true">
+          <span class="soon">Yakında</span>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.2 2.4c-.25.26-.4.67-.4 1.2v16.8c0 .53.15.94.4 1.2l.07.06L13.7 12.2v-.22L4.27 2.34l-.07.06zM16.84 15.35 13.7 12.2v-.22l3.14-3.15.07.04 3.72 2.120c1.06.6 1.06 1.59 0 2.2l-3.72 2.11-.07.05zM16.91 15.3 13.7 12.1 4.2 21.6c.35.37.93.42 1.58.05l11.13-6.35M16.91 8.9 5.780 2.55c-.65-.37-1.23-.32-1.58.05l9.5 9.5 3.21-3.2z"/></svg>
+          <span><small>Çok yakında</small><strong>Google Play</strong></span>
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="hazard"></div>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Lojistik Simülasyonu</span>
+    <div class="links">
+      <a href="/gizlilik.html">Gizlilik Politikası</a>
+      <a href="mailto:info@lojistiksimulasyonu.com">info@lojistiksimulasyonu.com</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var t=document.getElementById('track');
+  document.querySelectorAll('.arrows button').forEach(function(b){
+    b.addEventListener('click',function(){
+      var s=t.querySelector('.shot');var w=s?s.getBoundingClientRect().width+18:600;
+      t.scrollBy({left:w*Number(b.dataset.dir),behavior:'smooth'});
+    });
+  });
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+  }else{document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');});}
+})();
+</script>
+</body>
+</html>
